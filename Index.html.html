@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asep Stroberi: Petik Segarnya, Nikmati Wisatanya</title>
+    <style>
+        /* --- Variabel Warna dan Font --- */
+        :root {
+            --primary-color: #004D40; /* Hijau Tua / Deep Green - Dominan */
+            --secondary-color: #D32F2F; /* Merah - Aksen Strawberry */
+            --text-light: #F5F5DC; /* Krem - Untuk Teks di Latar Hijau */
+            --text-dark: #212121; /* Abu-abu Sangat Gelap - Untuk Teks di Latar Terang */
+            --background-light: #F5F5DC; /* Krem Muda - Untuk Latar Belakang Terang */
+            --font-family: 'Arial', 'Helvetica', sans-serif; /* Font Sans Serif */
+        }
+
+        /* --- Global Reset & Styling --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--background-light);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: bold;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        /* --- Header dan Navigasi --- */
+        header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 10px 15px;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- Hero Section (Beranda) --- */
+        #beranda {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        #beranda h1 {
+            font-size: 3em;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        #beranda p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            font-style: italic; /* Menambahkan italic pada teks di beranda */
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .cta-button:hover {
+            opacity: 0.9;
+        }
+
+        /* --- Section Styling Umum --- */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5em;
+            color: var(--primary-color);
+        }
+
+        .section-header p {
+            font-size: 1.1em;
+            color: var(--text-dark);
+        }
+
+        /* --- Wisata & Aktivitas --- */
+        #aktivitas .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .activity-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .activity-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .activity-card-content {
+            padding: 20px;
+        }
+
+        /* --- Harga & Fasilitas --- */
+        #harga, #fasilitas {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        #harga h2, #fasilitas h2 {
+            color: var(--text-light);
+        }
+
+        .price-item, .facility-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(245, 245, 220, 0.3);
+        }
+
+        #fasilitas ul {
+            list-style: none;
+            columns: 2; /* Membagi fasilitas menjadi 2 kolom pada desktop */
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        #fasilitas ul li {
+            padding: 8px 0;
+            font-size: 1.1em;
+        }
+
+        /* --- Testimoni --- */
+        #testimoni blockquote {
+            background-color: #ffffff;
+            border-left: 5px solid var(--secondary-color);
+            padding: 20px;
+            margin-bottom: 20px;
+            font-style: italic;
+            border-radius: 4px;
+        }
+
+        .reviewer-name {
+            display: block;
+            text-align: right;
+            font-weight: bold;
+            margin-top: 10px;
+            color: var(--primary-color);
+        }
+
+        /* --- Galeri Foto --- */
+        #foto .grid-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            justify-content: center;
+        }
+
+        #foto .grid-gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        #foto .grid-gallery img:hover {
+            transform: scale(1.03);
+        }
+
+
+        /* --- Kontak dan Footer --- */
+        footer {
+            background-color: var(--primary-color); /* Menggunakan primary-color untuk footer */
+            color: var(--background-light); /* Teks krem untuk footer */
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .footer-content div {
+            flex-basis: 30%;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+
+        footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        /* Menambahkan italic untuk teks informasi di footer */
+        footer p {
+            font-style: italic;
+        }
+
+
+        /* --- Media Queries for Responsiveness --- */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+            }
+
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 10px;
+                align-items: center;
+            }
+
+            nav ul li a {
+                display: block;
+                width: 100%;
+                text-align: center;
+            }
+
+            #beranda h1 {
+                font-size: 2.5em;
+            }
+
+            #fasilitas ul {
+                columns: 1; /* Satu kolom di perangkat kecil */
+                padding: 0;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#beranda" class="logo">Asep Strawberry</a>
+            <nav>
+                <ul>
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#aktivitas">Wisata & Aktivitas</a></li>
+                    <li><a href="#foto">Galeri Foto</a></li>
+                    <li><a href="#harga">Harga</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="beranda">
+        <div class="container">
+            <h1>Asep Stroberi: Petik Segarnya, Nikmati Wisatanya.</h1>
+            <p>Rasakan pengalaman unik memetik buah strawberry langsung di kebun, cocok untuk semua kalangan pengunjung dan mendukung ekonomi lokal.</p>
+            <a href="#aktivitas" class="cta-button">Lihat Aktivitas Seru</a>
+        </div>
+    </section>
+
+    <section id="aktivitas">
+        <div class="container">
+            <div class="section-header">
+                <h2>Wisata & Aktivitas</h2>
+                <p>Temukan hal-hal menyenangkan yang bisa Anda lakukan selama berkunjung.</p>
+            </div>
+
+            <div class="grid">
+                <div class="activity-card">
+                    <img src="placeholder-petik-strawberry.jpg" alt="Aktivitas Petik Strawberry">
+                    <div class="activity-card-content">
+                        <h3>Memetik Strawberry Sendiri</h3>
+                        <p>Aktivitas utama yang menyenangkan dan edukatif, petik buah segar langsung dari tangkainya.</p>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <img src="placeholder-cafe.jpg" alt="Cafe dan Resto">
+                    <div class="activity-card-content">
+                        <h3>Menikmati Makanan Khas</h3>
+                        <p>Nikmati berbagai menu makanan dan minuman yang tersedia, termasuk olahan strawberry segar.</p>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <img src="placeholder-kebun.jpg" alt="Berjalan di Kebun">
+                    <div class="activity-card-content">
+                        <h3>Jelajah Kebun & Berfoto</h3>
+                        <p>Nikmati suasana yang sejuk dan family friendly, cocok untuk berfoto dan bersantai.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="foto" class="background-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Galeri Foto Wisata</h2>
+                <p>Lihat keindahan dan keseruan di Asep Strawberry.</p>
+            </div>
+            <div class="grid-gallery">
+                <img src="images/image1.webp" alt="Pemandangan Asstro Highland">
+                <img src="images/image2.jpg" alt="Kebun Strawberry dan Aktivitas Petik">
+                <img src="images/image3.jpg" alt="Area Restoran dengan Pemandangan">
+                <img src="images/image4.webp" alt="Jembatan di Kebun Teh">
+                <img src="images/image5.png" alt="Penginapan Glamping">
+                <img src="images/image6.jpg" alt="Hidangan Makanan">
+            </div>
+        </div>
+    </section>
+
+    <section id="harga">
+        <div class="container">
+            <div class="section-header">
+                <h2>Informasi Harga</h2>
+                <p>Cek harga tiket masuk dan beberapa menu populer kami.</p>
+            </div>
+            
+            <div style="max-width: 600px; margin: 0 auto;">
+                <div class="price-item">
+                    <span>Harga Tiket Masuk</span>
+                    <span>Gratis (Hanya bayar hasil petik)</span>
+                </div>
+                <div class="price-item">
+                    <span>Strawberry Petik (per kg)</span>
+                    <span>Rp 50.000 - Rp 70.000 (sesuai musim)</span>
+                </div>
+                <div class="price-item">
+                    <span>Jus Strawberry Segar</span>
+                    <span>Rp 25.000</span>
+                </div>
+                <div class="price-item">
+                    <span>Menu Makanan Utama</span>
+                    <span>Mulai dari Rp 30.000</span>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 20px; font-size: 0.9em; font-style: italic;">*Harga dapat berubah sewaktu-waktu. Informasi lebih lanjut tersedia di lokasi.</p>
+        </div>
+    </section>
+
+    <section id="fasilitas" class="background-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: var(--primary-color);">Fasilitas Wisata</h2>
+                <p style="color: var(--text-dark);">Kami menyediakan berbagai fasilitas untuk kenyamanan kunjungan Anda.</p>
+            </div>
+            
+            <ul style="max-width: 800px; margin: 0 auto;">
+                <li>Area Parkir Luas</li>
+                <li>Toilet Bersih</li>
+                <li>Mushola</li>
+                <li>Area Makan / Restoran</li>
+                <li>Spot Foto Menarik</li>
+                <li>Pemandu Kebun</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="testimoni">
+        <div class="container">
+            <div class="section-header">
+                <h2>Testimoni Pengunjung</h2>
+                <p>Apa kata mereka yang sudah berkunjung?</p>
+            </div>
+
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));">
+                <blockquote>
+                    "Tempatnya sejuk dan anak-anak sangat senang bisa memetik strawberry sendiri. Pelayanannya ramah dan hasil petikannya segar-segar!"
+                    <span class="reviewer-name">- Ibu Mira, Bandung</span>
+                </blockquote>
+                <blockquote>
+                    "Sangat family friendly! Makanan di restonya juga enak, terutama olahan strawberry-nya. Lokasinya mudah dijangkau."
+                    <span class="reviewer-name">- Keluarga Tio, Jakarta</span>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <footer id="kontak">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3>Kontak Kami</h3>
+                    <p>Jalan Raya Subang – Ciater, Kecamatan Ciater, Kabupaten Subang, Jawa Barat 41281</p>
+                    <p>Telepon: (0262) 123456</p>
+                    <p>Email: info@asepstrawberry.com</p>
+                </div>
+                <div>
+                    <h3>Ikuti Kami</h3>
+                    <p>Kunjungi Instagram kami untuk update terbaru:</p>
+                    <p><a href="https://instagram.com/asepstrawberry" target="_blank" style="font-weight: 600;">@asepstrawberry</a></p>
+                </div>
+                <div>
+                    <h3>Lokasi Kami</h3>
+                    <p>Temukan kami di Google Maps:</p>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.333334567891!2d107.6322987147715!3d-6.9388147950000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwNTYnMTkuNyJTIDEwN8KwMzcnNTYuMyJF!5e0!3m2!1sen!2sid!4v1678901234567!5m2!1sen!2sid" width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            <p>© 2024 Asep Stroberi. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
